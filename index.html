@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090914">
+<title>NÉBULA — Streaming</title>
+<style>
+:root{--bg:#090914;--panel:#141426;--panel2:#1c1b33;--text:#f7f4ff;--muted:#aaa5c1;--purple:#9b6cff;--pink:#e05cff;--line:#302b49}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#39205f 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090914eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px}.logo span{color:var(--purple)}nav{display:flex;gap:8px;flex-wrap:wrap}button,.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:12px;font-weight:650;cursor:pointer}button.primary,.tab.active{background:linear-gradient(110deg,#7545d8,#b44ee8);border-color:transparent}button:active{transform:scale(.98)}
+main{max-width:1100px;margin:auto;padding:24px 18px 60px}.hero{min-height:260px;border:1px solid #5b3a82;border-radius:24px;padding:30px;display:flex;align-items:end;background:linear-gradient(90deg,#100d20 0%,#17112aD9 45%,#17112a55),linear-gradient(135deg,#43206b,#171329 55%,#241746);overflow:hidden;position:relative}.hero:after{content:"✦";position:absolute;right:8%;top:8%;font-size:150px;color:#ffffff12}.eyebrow{color:#c9aaff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(30px,6vw,52px);margin:8px 0}.hero p{max-width:520px;color:#d1c9e4;line-height:1.5}.section{margin-top:30px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section h2{font-size:21px;margin:0}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.poster{height:150px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,#38215d,#17152b 70%)}.card-body{padding:12px}.card h3{font-size:14px;margin:0 0 5px}.card p{font-size:12px;color:var(--muted);margin:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label{font-size:13px;color:#d8d1eb;font-weight:650}input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0d0c19;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--purple)}.addon-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.addon-row:last-child{border:0}.addon-row strong{display:block}.addon-row small{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:#211a38;color:#d9c8ff;border:1px solid #49356b;font-size:13px;line-height:1.45;margin:12px 0}.empty{text-align:center;padding:26px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.hero{padding:22px;min-height:240px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{height:130px}.addon-row{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NÉBULA<span>.</span></div>
+  <nav>
+    <button class="tab active" data-page="home">Início</button>
+    <button class="tab" data-page="addons">Addons</button>
+  </nav>
+</header>
+<main>
+  <section id="home">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Seu universo de entretenimento</div>
+        <h1>Explore. Descubra.<br>Assista.</h1>
+        <p>Um só lugar para organizar seus catálogos e descobrir conteúdos. Instale Addons por URL ou escolha opções do catálogo.</p>
+        <button class="primary" id="goAddons">Explorar Addons</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h2>Catálogo de demonstração</h2><span class="muted">Prévia</span></div>
+      <div class="cards">
+        <article class="card"><div class="poster">🌌</div><div class="card-body"><h3>Universos</h3><p>Explore novos mundos</p></div></article>
+        <article class="card"><div class="poster">🎬</div><div class="card-body"><h3>Cinema</h3><p>Descubra histórias</p></div></article>
+        <article class="card"><div class="poster">🚀</div><div class="card-body"><h3>Ficção</h3><p>Além do possível</p></div></article>
+        <article class="card"><div class="poster">🪐</div><div class="card-body"><h3>Séries</h3><p>Novas jornadas</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="addons" class="hidden">
+    <div class="section-head"><div><div class="eyebrow">Personalize sua experiência</div><h2>Central de Addons</h2></div></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="catalog">Catálogo</button>
+      <button class="tab" data-tab="url">Instalar por URL</button>
+      <button class="tab" data-tab="installed">Instalados</button>
+    </div>
+    <div id="catalog" class="panel">
+      <h2>Addons disponíveis</h2>
+      <p class="muted">Exemplos demonstrativos. Ainda não fornecem filmes ou streams.</p>
+      <div id="catalogList"></div>
+    </div>
+    <div id="url" class="panel hidden">
+      <h2>Instalar por URL</h2>
+      <p class="muted">Informe o endereço HTTPS de um manifesto JSON de Addon compatível.</p>
+      <div class="field"><label for="addonUrl">URL do manifesto</label><input id="addonUrl" type="url" placeholder="https://exemplo.com/addon.json"></div>
+      <button class="primary" id="installUrl">Verificar e instalar</button>
+      <div class="notice">Por segurança, instale apenas Addons de fontes confiáveis. O NÉBULA aceita manifestos JSON; não executa código JavaScript remoto.</div>
+    </div>
+    <div id="installed" class="panel hidden">
+      <h2>Meus Addons</h2>
+      <div id="installedList"></div>
+    </div>
+    <div id="message" role="status" aria-live="polite"></div>
+  </section>
+</main>
+<footer>NÉBULA • Protótipo inicial • Conteúdo e Addons demonstrativos</footer>
+<script>
+const demoAddons = [
+ {id:"nebula-catalogo",name:"Catálogo Nebuloso",version:"1.0.0",description:"Addon de demonstração para organizar categorias e coleções."},
+ {id:"nebula-discovery",name:"Descobertas",version:"1.0.0",description:"Addon de demonstração com sugestões e novidades."}
+];
+const storageKey="nebula.addons.v1";
+let installed=JSON.parse(localStorage.getItem(storageKey)||"[]");
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem(storageKey,JSON.stringify(installed));renderInstalled()}
+function message(text,isError=false){$("#message").innerHTML=`<div class="notice" style="${isError?'border-color:#9b4242;color:#ffcaca':''}">${escapeHtml(text)}</div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderCatalog(){
+ $("#catalogList").innerHTML=demoAddons.map(a=>`<div class="addon-row"><div><strong>${a.name}</strong><small>Versão ${a.version} · ${a.description}</small></div><button class="primary" data-install="${a.id}">${installed.some(x=>x.id===a.id)?"Instalado":"Instalar"}</button></div>`).join("");
+ $("#catalogList").querySelectorAll("[data-install]").forEach(b=>b.onclick=()=>{const a=demoAddons.find(x=>x.id===b.dataset.install);if(!installed.some(x=>x.id===a.id)){installed.push({...a,source:"Catálogo"});save();message(`${a.name} instalado com sucesso.`)}renderCatalog()});
+}
+function renderInstalled(){
+ $("#installedList").innerHTML=installed.length?installed.map((a,i)=>`<div class="addon-row"><div><strong>${escapeHtml(a.name)}</strong><small>Versão ${escapeHtml(a.version||"sem versão")} · ${escapeHtml(a.source||"URL")}</small></div><button data-remove="${i}">Remover</button></div>`).join(""):'<div class="empty">Nenhum Addon instalado ainda.</div>';
+ $("#installedList").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{const a=installed.splice(Number(b.dataset.remove),1)[0];save();renderCatalog();message(`${a.name} removido.`)});
+}
+function showPage(page){$("#home").classList.toggle("hidden",page!=="home");$("#addons").classList.toggle("hidden",page!=="addons");document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));}
+function showTab(tab){["catalog","url","installed"].forEach(t=>$("#"+t).classList.toggle("hidden",t!==tab));document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("#message").innerHTML="";if(tab==="installed")renderInstalled()}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$("#goAddons").onclick=()=>showPage("addons");
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$("#installUrl").onclick=async()=>{
+ const raw=$("#addonUrl").value.trim(); if(!raw){message("Cole a URL do manifesto primeiro.",true);return}
+ let u;try{u=new URL(raw)}catch{message("URL inválida. Confira o endereço.",true);return}
+ if(u.protocol!=="https:"){message("Por segurança, use uma URL HTTPS.",true);return}
+ try{
+  const response=await fetch(u.href,{headers:{"Accept":"application/json"}});
+  if(!response.ok)throw new Error("O servidor respondeu com erro "+response.status);
+  const a=await response.json();
+  if(!a||typeof a.id!=="string"||typeof a.name!=="string"||typeof a.version!=="string")throw new Error("Manifesto inválido. São obrigatórios: id, name e version.");
+  if(!/^[a-zA-Z0-9._-]{2,80}$/.test(a.id))throw new Error("O ID do Addon contém caracteres não permitidos.");
+  if(installed.some(x=>x.id===a.id)){message("Esse Addon já está instalado.",true);return}
+  installed.push({id:a.id,name:a.name,version:a.version,description:String(a.description||""),source:u.href});
+  save();$("#addonUrl").value="";message(`${a.name} foi instalado. Ele foi registrado na lista de Addons.`);
+ }catch(e){message("Não foi possível instalar: "+e.message+". O servidor precisa permitir acesso CORS e entregar um manifesto JSON.",true)}
+};
+renderCatalog();renderInstalled();
+</script>
+</body>
+</html>
